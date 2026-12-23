@@ -27,14 +27,23 @@ function searchPokemon() {
     })
     .then(data => {
 
-        console.log(data);
-
         message.textContent = "";
 
         displayPokemon(data);
+        logPokemonType(data);
     })
     .catch(error => {
         message.textContent = error.message;
+    });
+}
+
+function logPokemonType(pokemon) {
+
+    const colors = { water: "blue", fire: "orange" };
+
+    pokemon.types.forEach(item => {
+        const type = item.type.name;
+        console.log(`%c${type}`, `color: ${colors[type] || "gray"}`);
     });
 }
 
